@@ -2,7 +2,7 @@
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
 # Path to your oh-my-zsh installation.
-export ZSH="/Users/braxtonlyddon/.oh-my-zsh"
+export ZSH="$HOME/.oh-my-zsh"
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
@@ -82,7 +82,9 @@ plugins=(
 ZSH_TMUX_AUTOSTART_ONCE=true
 ZSH_TMUX_DEFAULT_SESSION_NAME="work"
 
-source $ZSH/oh-my-zsh.sh
+if [ -s "$ZSH/oh-my-zsh.sh" ]; then
+  source "$ZSH/oh-my-zsh.sh"
+fi
 
 # User configuration
 
@@ -115,8 +117,8 @@ export NVM_DIR="$HOME/.nvm"
 # [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
 
 source ~/.dotfiles/zsh/aliases.sh
-source ~/.dotfiles/zsh/work-aliases.sh
-source /Users/braxtonlyddon/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+[ -s ~/.dotfiles/zsh/work-aliases.sh ] && source ~/.dotfiles/zsh/work-aliases.sh
+[ -s "$HOME/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ] && source "$HOME/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 # source $HOME/.asdf/asdf.sh
 
 export GOPATH=$HOME/dev/go_workspace
@@ -124,15 +126,16 @@ export GOPRIVATE=github.com/Workiva
 
 #Path export
 export PATH="$PATH:$GOPATH/bin:$HOME/.pub-cache/bin"
-#Fix dart
-ulimit -n 8192 && rm -rf app/.dart_tool
+ulimit -n 8192 2>/dev/null || true
 
 export PATH="/opt/homebrew/opt/imagemagick@6/bin:$PATH"
 
-source ~/.wk/profile
+[ -s ~/.wk/profile ] && source ~/.wk/profile
 # source "${XDG_CONFIG_HOME:-$HOME/.config}/asdf-direnv/zshrc"
 
-export JAVA_HOME="$(asdf where java)"
+if command -v asdf >/dev/null && java_home="$(asdf where java 2>/dev/null)"; then
+  export JAVA_HOME="$java_home"
+fi
 export PATH="$HOME/.local/bin:$PATH"
 
 export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"

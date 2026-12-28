@@ -1,40 +1,67 @@
 # .dotfiles
 
-# TODO
-  - [ ] Create brewfile
-  - [ ] setup install scripts for things (Spectical, Tmux (oh-my-zsh might take care of this?), pipenv, oh-my-zsh, etc)
-  - [ ] Add documentation about stow?
+Personal macOS dotfiles managed with GNU Stow.
 
-# Tools
+## Tools
 
-  - NPM
-  - NVM
-  - oh-my-zsh
-  - pipenv
-  - Homebrew
-  - Tmux
-  - tig
-  - neovim
-  - Spectacle
-  - Karabiner-Elements
-  - Github cli
+- Homebrew
+- oh-my-zsh
+- zsh-syntax-highlighting
+- nvm
+- asdf
+- direnv
+- tmux
+- tig
+- Neovim
+- Karabiner-Elements
+- GitHub CLI
 
-### Setting up zsh-syntax-highlighting with oh-my-zsh
+## Fresh Setup
 
-  - https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/INSTALL.md#oh-my-zsh
+1. Install Homebrew.
+2. Clone this repo:
 
+   ```sh
+   git clone git@github.com:blyddon22/.dotfiles.git ~/.dotfiles
+   ```
 
-# Getting started from fresh
- - Install Brew
- - brew install github cli `brew install gh`
- - clone dotfiles
- - from dotfiles repo, `brew bundle`
- - install oh-my-zsh '$ sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"'
- - zsh-syntax-highlighting needs to be cloned to the zsh plugins directory for it to work.
-  - https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/INSTALL.md#in-your-zshrc
- - stow dotfiles directories
- - install VimPlug, run vim and run PlugInstall
- - install lsp servers (this should happen automatically now)
+3. Install packages from the repo:
 
-## Some gotchas
- - might have to add something to zshrc to get nvm working... seems it has changed recently..?
+   ```sh
+   cd ~/.dotfiles
+   brew bundle
+   ```
+
+4. Install oh-my-zsh:
+
+   ```sh
+   sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+   ```
+
+5. Install zsh syntax highlighting:
+
+   ```sh
+   git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ~/zsh-syntax-highlighting
+   ```
+
+6. Stow the configs you want:
+
+   ```sh
+   stow zsh tmux tig nvim
+   ```
+
+7. Start Neovim. Plugins are managed by `lazy.nvim` and install automatically on first launch.
+
+## Local-Only Files
+
+These files are intentionally ignored because they contain machine-specific state or private work configuration:
+
+- `zsh/work-aliases.sh`
+- `nvim/.config/gh/hosts.yml`
+- `nvim/.config/github-copilot/`
+- `nvim/.config/iterm2/AppSupport`
+
+## Notes
+
+- Neovim LSP servers are installed through Mason where configured.
+- Work-specific profile loading in `zsh/.zshrc` is optional and guarded, so fresh machines can start without those files.
