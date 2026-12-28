@@ -38,32 +38,26 @@ Personal macOS dotfiles managed with GNU Stow.
    git clone git@github.com:blyddon22/.dotfiles.git ~/.dotfiles
    ```
 
-4. Install packages from the repo:
+4. Run the setup script:
 
    ```sh
    cd ~/.dotfiles
-   brew bundle
+   ./scripts/setup.sh
    ```
 
-5. Install oh-my-zsh:
+   To preview the setup without changing anything:
 
    ```sh
-   sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+   ./scripts/setup.sh --dry-run
    ```
 
-6. Install zsh syntax highlighting:
+   If stow reports conflicts on a fresh machine, back up the reported conflict targets and rerun setup:
 
    ```sh
-   git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ~/zsh-syntax-highlighting
+   ./scripts/setup.sh --backup-conflicts
    ```
 
-7. Stow the configs you want:
-
-   ```sh
-   stow zsh tmux tig nvim
-   ```
-
-8. Start Neovim. Plugins are managed by `lazy.nvim` and install automatically on first launch.
+5. Start Neovim. Plugins are managed by `lazy.nvim` and install automatically on first launch.
 
 ## Local-Only Files
 
@@ -77,4 +71,6 @@ These files are intentionally ignored because they contain machine-specific stat
 ## Notes
 
 - Neovim LSP servers are installed through Mason where configured.
+- `scripts/setup.sh` installs the Brewfile, stows `zsh`, `tmux`, `tig`, and `nvim`, then installs oh-my-zsh if missing.
+- `scripts/setup.sh --backup-conflicts` dry-runs stow, moves the reported conflict targets to `~/dotfiles-backup`, then stows again.
 - Work-specific profile loading in `zsh/.zshrc` is optional and guarded, so fresh machines can start without those files.

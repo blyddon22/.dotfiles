@@ -23,6 +23,7 @@ brew "tmux"
 brew "vim"
 brew "zlib"
 brew "zsh"
+brew "zsh-syntax-highlighting"
 brew "go"
 
 cask "docker-desktop"

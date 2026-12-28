@@ -118,7 +118,13 @@ export NVM_DIR="$HOME/.nvm"
 
 source ~/.dotfiles/zsh/aliases.sh
 [ -s ~/.dotfiles/zsh/work-aliases.sh ] && source ~/.dotfiles/zsh/work-aliases.sh
-[ -s "$HOME/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ] && source "$HOME/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+if [ -s /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
+  source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+elif [ -s /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
+  source /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+elif [ -s "$HOME/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]; then
+  source "$HOME/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+fi
 # source $HOME/.asdf/asdf.sh
 
 export GOPATH=$HOME/dev/go_workspace
