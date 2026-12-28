@@ -75,6 +75,7 @@ plugins=(
     tmux
     direnv
     nvm
+    asdf
 )
 
 # ZSH_TMUX_AUTOSTART=true
@@ -116,7 +117,7 @@ export NVM_DIR="$HOME/.nvm"
 source ~/.dotfiles/zsh/aliases.sh
 source ~/.dotfiles/zsh/work-aliases.sh
 source /Users/braxtonlyddon/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-source $HOME/.asdf/asdf.sh
+# source $HOME/.asdf/asdf.sh
 
 export GOPATH=$HOME/dev/go_workspace
 export GOPRIVATE=github.com/Workiva
@@ -129,7 +130,9 @@ ulimit -n 8192 && rm -rf app/.dart_tool
 export PATH="/opt/homebrew/opt/imagemagick@6/bin:$PATH"
 
 source ~/.wk/profile
-source "${XDG_CONFIG_HOME:-$HOME/.config}/asdf-direnv/zshrc"
+# source "${XDG_CONFIG_HOME:-$HOME/.config}/asdf-direnv/zshrc"
 
-export JAVA_HOME=$HOME/.asdf/installs/java/corretto-21.0.1.12.1
+export JAVA_HOME="$(asdf where java)"
 export PATH="$HOME/.local/bin:$PATH"
+
+export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"

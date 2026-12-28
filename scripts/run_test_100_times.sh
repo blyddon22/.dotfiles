@@ -1,14 +1,15 @@
 #!/bin/bash
 
 # Number of test runs
-num_runs=100
+# num_runs=100
 
 # Loop and run the tests
-for i in $(seq 1 $num_runs); do
-  echo "Running test: $i/$num_runs"
+for i in $(seq 1 $1); do
+  echo "Running test: $i/$1"
 
   # Run the Go tests and capture the output and exit code
-  output=$(go test -run "TestQueryer_GetPlaceholderConnections_NoConnectionPermissions" 2>&1)  # ./... runs tests in current directory and subdirectories. Adjust as needed.
+  # output=$(go test -run "TestQueryer_GetPlaceholderConnections_NoConnectionPermissions" 2>&1)  # ./... runs tests in current directory and subdirectories. Adjust as needed.
+  output=$(go test -run $2 2>&1)  # ./... runs tests in current directory and subdirectories. Adjust as needed.
   exit_code=$?
 
   # Print the output of the test run
@@ -25,4 +26,4 @@ for i in $(seq 1 $num_runs); do
   echo "--------------------------------------------------" # Separator for clarity
 done
 
-echo "Finished $num_runs test runs."
+echo "Finished $1 test runs."
