@@ -13,7 +13,6 @@ Personal macOS dotfiles managed with GNU Stow.
 - tmux
 - tig
 - Neovim
-- Karabiner-Elements
 - GitHub CLI
 
 ## Fresh Setup

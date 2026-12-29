@@ -30,4 +30,3 @@ brew "go"
 
 cask "docker-desktop"
 cask "iterm2"
-cask "karabiner-elements"
