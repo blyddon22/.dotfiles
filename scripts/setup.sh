@@ -81,6 +81,11 @@ install_brew_bundle() {
   run brew bundle --file Brewfile
 }
 
+prepare_nvm() {
+  log "Preparing nvm directory"
+  run mkdir -p "$HOME/.nvm"
+}
+
 install_oh_my_zsh() {
   local installer_url="https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh"
 
@@ -173,6 +178,7 @@ main() {
 
   require_homebrew
   install_brew_bundle
+  prepare_nvm
   backup_conflict_targets
   stow_dotfiles
   install_oh_my_zsh

@@ -10,6 +10,14 @@ elif [ -x /usr/local/bin/brew ]; then
   eval "$(/usr/local/bin/brew shellenv)"
 fi
 
+export NVM_DIR="$HOME/.nvm"
+if [ -n "${HOMEBREW_PREFIX:-}" ]; then
+  nvm_homebrew_path="$HOMEBREW_PREFIX/opt/nvm"
+  [ -s "$nvm_homebrew_path/nvm.sh" ] && source "$nvm_homebrew_path/nvm.sh"
+  [ -s "$nvm_homebrew_path/etc/bash_completion.d/nvm" ] && source "$nvm_homebrew_path/etc/bash_completion.d/nvm"
+  unset nvm_homebrew_path
+fi
+
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
@@ -117,10 +125,6 @@ fi
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
-
-export NVM_DIR="$HOME/.nvm"
-# [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
-# [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
 
 source ~/.dotfiles/zsh/aliases.sh
 [ -s ~/.dotfiles/zsh/work-aliases.sh ] && source ~/.dotfiles/zsh/work-aliases.sh
